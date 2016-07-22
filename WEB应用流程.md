@@ -2,7 +2,7 @@
 ### 1.1. 获取 Authorization Code
 客户端打开 OAuth 服务器的 **oauth/authorize** 页面，示例如下：
 
-	GET https://passport.appgame.com/oauth/authorize?
+	GET http://user-center.dev/oauth/authorize?
 	client_id=the_client_id&
 	redirect_uri=http://client.local/callback&
 	response_type=code&
@@ -33,7 +33,7 @@
 ### 1.2. 获取 Access Token
 客户端获取 Authorization Code 成功后，就可以用它向 OAuth 服务器发送请求 **oauth/access_token** 来获取 Access Token，示例如下：
 
-	POST https://passport.appgame.com/oauth/access_token?
+	POST http://user-center.dev/oauth/access_token?
 	grant_type=authorization_code&
 	client_id=the_client_id&
 	client_secret=the_client_secret&
@@ -74,39 +74,41 @@
 ### 1.3. 通过 Access Token 获取用户资源
 客户端获取 Access Token 成功后，就可以用它向 OAuth 服务器请求用户资源，示例如下：
 
-	GET https://passport.appgame.com/resource/userinfo?access_token=aKmsEfsLLmLDpJneSTmyykYYNe4jKiwvn20YAb6v
+	GET https://user-center.dev/api/profile?access_token=aKmsEfsLLmLDpJneSTmyykYYNe4jKiwvn20YAb6v
 
 如果请求成功，OAuth 服务器将返回类似如下格式的 JSON 数据：
 
 	{
+             "status": true,
+             "code":0,
+             "message": "xxx",
+             "data": {
 		"id":"1000",
-		"passport_id":"1000",
-		"username":"Fishdrowned",
-		"email":"fishdrowned@gmail.com",
+		"username":"xxx",
+		"email":"xxxx@gmail.com",
 		"mobile":"137XXXXXXXX",
-		"avatar": "http://avatar.static.appgame.com/uploads/avatar/4d/Z9/4cCx.png",
-		"nickname":"Fishdrowned",
+		"avatar": "http://user-center.dev/uploads/avatar/4d/4cCxdfdsfagsdfdsfsfsadfsdfsd.png",
+		"nickname":"xxxxx",
 		"sex": 0, //0表示未知，1表示男，2表示女
 		"province": 1, 
-		"province_name":"北京市",
 		"city": 2,
-		"city_name":"市区",
+                "area": 3,
 		"description": "xxxxx",
-		"social": false //是否通过第三方登录
+             }
 	}
 
 如果请求失败，OAuth 服务器将返回类似如下格式的 JSON 数据：
 
 	{
-		"status":401,
-		"error":"unauthorized",
-		"error_message":"Access token is not valid"
+		 "status": true,
+                 "code":0,
+                 "message": "xxx",
 	}
 
 ### 1.4. 刷新 Access Token
 获取到的 Access Token 都有过期时间，默认是一小时（具体请参考 **expires**（Unix时间戳） 和 **expires_in**（Access Token有效秒数））。Access Token 过期后，可通过像 OAuth 服务器发送请求 **oauth/access_token** 来获取新的 Access Token，示例如下：
 
-	POST https://passport.appgame.com/oauth/access_token?
+	POST http://user-center.dev/oauth/access_token?
 	grant_type=refresh_token&
 	client_id=the_client_id&
 	client_secret=the_client_secret&
